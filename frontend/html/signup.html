@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - Nambikkai</title>
+    <link rel="stylesheet" href="../css/signup.css">
+    <style>
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="header">
+        <div class="logo">NAMBIKKAI</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="ngo_list.html">NGO's</a>
+            <a href="lawyer_list.html">Lawyers</a>
+            <a href="book_appointment.html">Book Appointment</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+    <!-- Signup Form -->
+    <div class="container">
+        <h2>Sign Up</h2>
+        <form id="signupForm">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" required>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+            <button type="submit" class="btn">Create Account</button>
+            <div class="switch">
+                Already have an account? <a href="./login.html">Login</a>
+            </div>
+        </form>
+    <script>
+        const API_URL = "http://localhost:8000/api";
+
+        document.getElementById('signupForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const full_name = document.getElementById('full_name').value;
+            const email = document.getElementById('email').value.toLowerCase();
+            const password = document.getElementById('password').value;
+            const submitBtn = this.querySelector('button[type="submit"]');
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Creating Account...";
+
+            try {
+                const response = await fetch(`${API_URL}/auth/signup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ 
+                        full_name, 
+                        email, 
+                        password,
+                        role: "USER" // Default to USER for web signup
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Account created successfully! Please login.');
+                    window.location.href = './login.html';
+                } else {
+                    alert(data.detail || 'Signup failed. Email might already be registered.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again later.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Create Account";
+            }
+        });
+    </script>
+</body>
+</html>

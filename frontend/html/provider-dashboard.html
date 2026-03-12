@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Dashboard | Nambikkai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/dashboard-premium.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">NAMBIKKAI</div>
+        <nav class="nav-links">
+            <a href="provider-dashboard.html">All Appointment</a>
+            <a href="login.html" class="logout-link" style="color: white;">Logout</a>
+        </nav>
+    </header>
+    <div class="dashboard">
+        <!-- WELCOME CARD -->
+        <div class="welcome-card">
+            <div>`
+                <h2>Welcome, <span id="provider-name">Provider</span> 👋</h2>
+                <p>Manage your appointments and support requests here.</p>
+            </div>
+            <div id="provider-badge" class="badge lawyer">LAWYER</div>
+        </div>
+
+        <!-- PENDING REQUESTS CARD -->
+        <div class="appointments-card pending-card">
+            <h3 class="section-title"><span class="dot orange"></span>Pending Requests</h3>
+            <div id="new-tab" class="content-area">
+                <table id="new-appointment-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>User Name</th>
+                            <th>Email</th>
+                            <th>Purpose</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="new-appointment-list">
+                        <!-- JS la irundhu rows varum -->
+                    </tbody>
+                </table>
+                <div id="no-new-appointments" class="empty-state">
+                    No pending requests at the moment.
+                </div>
+            </div>
+        </div>
+
+        <!-- APPOINTMENT HISTORY CARD -->
+        <div class="appointments-card history-card">
+            <h3 class="section-title"><span class="dot blue"></span>Appointment History</h3>
+            <div id="history-tab" class="content-area">
+                <table id="history-appointment-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>User Name</th>
+                            <th>Email</th>
+                            <th>Purpose</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-appointment-list">
+                        <!-- JS la irundhu rows varum -->
+                    </tbody>
+                </table>
+                <div id="no-history-appointments" class="empty-state">
+                    No completed records found.
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascripts/provider_dashboard.js"></script>
+</body>
+
+</html>

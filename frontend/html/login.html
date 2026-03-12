@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Nambikkai</title>
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+  <!-- LOGIN NAVBAR -->
+  <header class="header">
+    <div class="logo">NAMBIKKAI</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="ngo_list.html">NGO's</a>
+      <a href="lawyer_list.html">Lawyers</a>
+      <a href="book_appointment.html">Book Appointment</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+  <!-- LOGIN FORM -->
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="email" placeholder="Enter your email" required>
+      <input type="password" placeholder="Enter your password" required>
+      <button type="submit">Login</button>
+      <div class="login-links">
+        Don’t have an account? <a href="./signup.html">Sign up</a>
+      </div>
+    </form>
+  </div>
+  <script>
+    const API_URL = "http://localhost:8000/api";
+
+    document.getElementById('loginForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const email = this.querySelector('input[type="email"]').value.toLowerCase();
+      const password = this.querySelector('input[type="password"]').value;
+      const submitBtn = this.querySelector('button[type="submit"]');
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "Logging in...";
+
+      try {
+        const response = await fetch(`${API_URL}/auth/login`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          // Map backend User object to frontend currentUser structure
+          const user = {
+            id: data.user.id,
+            name: data.user.full_name,
+            email: data.user.email,
+            type: data.user.role // Mapping role to type
+          };
+
+          localStorage.setItem('currentUser', JSON.stringify(user));
+
+          if (user.type === 'NGO' || user.type === 'LAWYER') {
+            window.location.href = './provider-dashboard.html';
+          } else {
+            window.location.href = './userdashboard.html';
+          }
+        } else {
+          alert(data.detail || 'Login failed. Please check your credentials.');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred. Please try again later.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Login";
+      }
+    });
+  </script>
+  </div>
+</body>
+</html>
